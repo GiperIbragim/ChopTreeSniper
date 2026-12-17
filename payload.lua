@@ -1,10 +1,8 @@
 -- language: Luau, file: payload.lua
 -- Instant Market Sniper - Chop a Tree and Grow an Egg
--- Filter: price 10-15, income range (K/M/B/T/Qa/Qi/Sx/Sp/Oc/No/Dc)
 
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
-local CoreGui = game:GetService("CoreGui")
 local LocalPlayer = Players.LocalPlayer
 local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
 
@@ -113,16 +111,15 @@ task.spawn(function()
     end
 end)
 
--- ================= GUI =================
-if CoreGui:FindFirstChild("MarketSniperGUI") then
-    CoreGui:FindFirstChild("MarketSniperGUI"):Destroy()
+-- ================= GUI on PlayerGui =================
+if PlayerGui:FindFirstChild("MarketSniperGUI") then
+    PlayerGui:FindFirstChild("MarketSniperGUI"):Destroy()
 end
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "MarketSniperGUI"
 gui.ResetOnSpawn = false
-gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-gui.Parent = CoreGui
+gui.Parent = PlayerGui
 
 local main = Instance.new("Frame")
 main.Size = UDim2.new(0, 360, 0, 460)
