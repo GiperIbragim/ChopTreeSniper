@@ -12,7 +12,7 @@ local Config = {
     Enabled = true,
     MinPrice = 10,
     MaxPrice = 15,
-    MinIncomeT = 1000,   -- 1000 T/s = 1 Qa/s
+    MinIncomeT = 1000,
     MaxIncomeT = 1000000,
     PollInterval = 0.05,
 }
@@ -130,11 +130,15 @@ main.Position = UDim2.new(0.5, -180, 0.5, -230)
 main.BackgroundColor3 = Color3.fromRGB(20, 20, 28)
 main.BorderSizePixel = 0
 main.Parent = gui
-Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
 
-local stroke = Instance.new("UIStroke", main)
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 12)
+mainCorner.Parent = main
+
+local stroke = Instance.new("UIStroke")
 stroke.Color = Color3.fromRGB(0, 255, 170)
 stroke.Thickness = 1.5
+stroke.Parent = main
 
 local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, 0, 0, 44)
@@ -145,7 +149,10 @@ title.Font = Enum.Font.GothamBold
 title.TextSize = 18
 title.TextXAlignment = Enum.TextXAlignment.Left
 title.Parent = main
-Instance.new("UICorner", title).CornerRadius = UDim.new(0, 12)
+
+local titleCorner = Instance.new("UICorner")
+titleCorner.CornerRadius = UDim.new(0, 12)
+titleCorner.Parent = title
 
 local close = Instance.new("TextButton")
 close.Size = UDim2.new(0, 28, 0, 28)
@@ -155,7 +162,11 @@ close.Text = "X"
 close.TextColor3 = Color3.new(1, 1, 1)
 close.Font = Enum.Font.GothamBold
 close.Parent = title
-Instance.new("UICorner", close).CornerRadius = UDim.new(0, 6)
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 6)
+closeCorner.Parent = close
+
 close.MouseButton1Click:Connect(function() gui:Destroy() end)
 
 local toggle = Instance.new("TextButton")
@@ -166,7 +177,11 @@ toggle.Text = "ON"
 toggle.TextColor3 = Color3.new(1, 1, 1)
 toggle.Font = Enum.Font.GothamBold
 toggle.Parent = main
-Instance.new("UICorner", toggle).CornerRadius = UDim.new(0, 6)
+
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(0, 6)
+toggleCorner.Parent = toggle
+
 toggle.MouseButton1Click:Connect(function()
     Config.Enabled = not Config.Enabled
     toggle.Text = Config.Enabled and "ON" or "OFF"
@@ -202,13 +217,19 @@ local function createSlider(y, labelText, minV, maxV, default, onChange)
     bar.Position = UDim2.new(0, 16, 0, y + 24)
     bar.BackgroundColor3 = Color3.fromRGB(50, 50, 65)
     bar.Parent = main
-    Instance.new("UICorner", bar).CornerRadius = UDim.new(0, 4)
+
+    local barCorner = Instance.new("UICorner")
+    barCorner.CornerRadius = UDim.new(0, 4)
+    barCorner.Parent = bar
 
     local fill = Instance.new("Frame")
     fill.Size = UDim2.new((default - minV) / (maxV - minV), 0, 1, 0)
     fill.BackgroundColor3 = Color3.fromRGB(0, 255, 170)
     fill.Parent = bar
-    Instance.new("UICorner", fill).CornerRadius = UDim.new(0, 4)
+
+    local fillCorner = Instance.new("UICorner")
+    fillCorner.CornerRadius = UDim.new(0, 4)
+    fillCorner.Parent = fill
 
     local dragging = false
     bar.InputBegan:Connect(function(input)
@@ -238,7 +259,10 @@ logFrame.Size = UDim2.new(1, -32, 0, 120)
 logFrame.Position = UDim2.new(0, 16, 0, 316)
 logFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 22)
 logFrame.Parent = main
-Instance.new("UICorner", logFrame).CornerRadius = UDim.new(0, 8)
+
+local logCorner = Instance.new("UICorner")
+logCorner.CornerRadius = UDim.new(0, 8)
+logCorner.Parent = logFrame
 
 local logLabel = Instance.new("TextLabel")
 logLabel.Size = UDim2.new(1, -12, 1, -12)
