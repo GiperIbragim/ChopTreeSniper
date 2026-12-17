@@ -1,6 +1,6 @@
 -- language: Luau, file: payload.lua
--- Instant Market Sniper — Chop a Tree and Grow an Egg
--- Фильтр: цена 10-15, доход в диапазоне (K/M/B/T/Qa/Qi/Sx/Sp/Oc/No/Dc)
+-- Instant Market Sniper - Chop a Tree and Grow an Egg
+-- Filter: price 10-15, income range (K/M/B/T/Qa/Qi/Sx/Sp/Oc/No/Dc)
 
 local Players = game:GetService("Players")
 local UserInputService = game:GetService("UserInputService")
@@ -45,7 +45,7 @@ end
 
 local function isActive(btn)
     local t = (btn.Text or ""):lower()
-    if t:find("sold") or t:find("продано") then return false end
+    if t:find("sold") then return false end
     return btn.Active == true and btn.Visible == true
 end
 
